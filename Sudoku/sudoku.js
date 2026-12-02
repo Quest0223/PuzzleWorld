@@ -131,6 +131,7 @@ document.addEventListener("DOMContentLoaded",() => {
             const cell = board.querySelector(`input[data-row="${row}"][data-col="${col}"]`);
             if (cell) {
                 cell.classList.add("error");
+            }
             });
             setmessage(conflicts.length ? "CONFLICTS FOUND!" : "");
         }
@@ -162,5 +163,74 @@ document.addEventListener("DOMContentLoaded",() => {
             return Array.from(conflictscells.values()).flat();
         }
         function rowcells(row) {
-           
+           return current[row].map((value, col) => ({row, col, value})).filter(cell => cell.value !== EMPTYCELL);
+
         }
+        function colcells(col) {
+        return current.map((row, rowIndex) => ({row: rowIndex, col, value: row[col]})).filter(cell => cell.value !== EMPTYCELL);
+        }
+
+        function boxcells(startRow, startCol) {
+            const cells = [];
+            for (let rowffset = 0; rowffset < BOXSIZE; rowffset++) {
+                for (let colffset = 0; colffset < BOXSIZE; colffset++) {
+                    const row = startRow + rowffset;
+                    const col = startCol + colffset;
+                    if (current[row] && current[row][col] !== EMPTYCELL) {
+                        cells.push({row, col, value: current[row][col]});
+                    }
+                }
+            }
+            return cells;
+        }
+        function collectduplicate(cells) {
+            
+            const byValue = {};
+            cells.forEach(cell => {
+                if (!byValue[cell.value]) {
+                    byValue[cell.value] = [];
+                }
+                byValue[cell.value].push(cell);
+            });
+            return Object.values(byValue).filter(cells => cells.length > 1);
+        }
+
+
+        function getcell(row, col) {
+            return document.querySelector(`input[data-row="${row}"][data-col="${col}"]`);
+        }
+        newGameButton.addEventListener("click", startnewgame);
+        resetButton.addEventListener("click", () => {
+            current = copyGrid(cluegrid);
+           drawboard();
+           setmessage("GAME RESET!");
+        });
+        saveButton.addEventListener("click", () => {
+            const saveData = {
+                puzzle: cluegrid,
+                current: current
+            };
+            localStorage.setItem(savekey, JSON.stringify(saveData));
+            setmessage("GAME SAVED!");
+        });
+        loadButton.addEventListener("click", () => {
+            const savedData = localStorage.getItem(savekey);
+            if (!rawsavedData) {
+                setmessage("NO SAVED GAME FOUND!");
+                return;
+            }
+            try {const savedData = JSON.parse(rawsavedData);
+                if (!isgrid(savedData.puzzle) || !isgrid(savedData.current)) {
+                    throw new Error("Invalid saved");
+                }
+                cluegrid = savedData.puzzle;
+                current = savedData.current;
+                drawboard();
+                setmessage("GAME LOADED!");
+            } catch (error) {
+                setmessage("ERROR LOADING GAME!PLEASE START A NEW ONE.");
+            }
+        });
+
+        startnewgame();
+    });
