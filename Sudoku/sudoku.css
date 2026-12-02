@@ -31,7 +31,7 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 18px 0;
+    margin: 18px 0;
 }
 
 .controls button {
@@ -101,7 +101,7 @@ body {
     background-color: #e5e8f0;
     font-weight: 800;
 }
-cell.error {
+.cell.error {
     color: #b91c1c;
     background-color: #fee2e2;
     

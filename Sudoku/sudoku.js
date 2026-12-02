@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded",() => {
     function handlecellinput(event, row, col) {
         const typedValue = event.target.value.trim();
         if(/^[1-9]$/.test(typedValue)) {
-            current[row][col] = number(typedValue);
+            current[row][col] Number(typedValue);
         }
         else {
             current[row][col] = EMPTYCELL;
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded",() => {
             });
         }
         function findconflicts() {
-            const conflictscells = newMap();
+            const conflictscells = new Map();
             const remember = cells => {
                 if (cells.length < 2) return;
                 
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded",() => {
         newGameButton.addEventListener("click", startnewgame);
         resetButton.addEventListener("click", () => {
             current = copyGrid(cluegrid);
-           drawboard();
+           renderboard();
            setmessage("GAME RESET!");
         });
         saveButton.addEventListener("click", () => {
@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded",() => {
             setmessage("GAME SAVED!");
         });
         loadButton.addEventListener("click", () => {
-            const savedData = localStorage.getItem(savekey);
+            const rawsavedData = localStorage.getItem(savekey);
             if (!rawsavedData) {
                 setmessage("NO SAVED GAME FOUND!");
                 return;
@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded",() => {
                 }
                 cluegrid = savedData.puzzle;
                 current = savedData.current;
-                drawboard();
+                renderboard();
                 setmessage("GAME LOADED!");
             } catch (error) {
                 setmessage("ERROR LOADING GAME!PLEASE START A NEW ONE.");

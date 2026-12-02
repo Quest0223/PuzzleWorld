@@ -13,14 +13,14 @@
 
             <h1>Sudoku</h1>
             <section class="controls" aria-label="Game Controls">
-                <button id="new-game">New Game</button>
+                <button id="newGame">New Game</button>
                 <button id="reset">Reset</button>
                 <button id="save">Save for later</button>
                 <button id="load">Load Saved Game</button>
             </section>
 
-            <div class="game-board" aria-label="Sudoku Game Board">
-              <p id="statusmessage" class="statusmessage" role="polite" aria-live="polite"></p>
+            <div id="board" class="board" aria-label="Sudoku Game Board">
+              <p id="message" class="statusmessage" role="polite" aria-live="polite"></p>
             
         </main>
         <script src="sudoku.js"></script>
