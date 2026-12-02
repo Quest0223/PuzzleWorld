@@ -1,0 +1,166 @@
+document.addEventListener("DOMContentLoaded",() => {
+    const GRIDSIZE = 9;
+    const BOXSIZE = 3;
+    const EMPTYCELL = 0;
+    const CELLSTOHIDE = 42;
+    const savekey = "sudokuSave";   
+    
+
+    const board = document.getElementById("board");
+    const newGameButton = document.getElementById("newGame");
+    const resetButton = document.getElementById("reset");
+    const saveButton = document.getElementById("save");
+    const loadButton = document.getElementById("load");
+    const message = document.getElementById("message");
+
+    const basesoln = [
+        [5, 3, 4, 6, 7, 8, 9, 1, 2],
+        [6, 7, 2, 1, 9, 5, 3, 4, 8],
+        [1, 9, 8, 3, 4, 2, 5, 6, 7],
+        [8, 5, 9, 7, 6, 1, 4, 2, 3],
+        [4, 2, 6, 8, 5, 3, 7, 9, 1],
+        [7, 1, 3, 9, 2, 4, 8, 5, 6],
+        [9, 6, 1, 5, 3, 7, 2, 8, 4],
+        [2, 8, 7, 4, 1, 9, 6, 3, 5],
+        [3, 4, 5, 2, 8, 6, 1, 7, 9]
+    ];
+    let current = [];
+    let cluegrid = [];
+    function copyGrid(grid) {
+        return grid.map(row => row.slice());
+    }
+
+    function isgrid(grid) {
+        return Array.isArray(grid) && grid.length === GRIDSIZE && grid.every(row => Array.isArray(row) && row.length === GRIDSIZE);
+    }
+
+    function sufflednum() {
+        const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = nums.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [nums[i], nums[j]] = [nums[j], nums[i]];
+        }
+        return nums;    
+    }
+
+    function makesoln() {
+        const nummap = sufflednum();
+        return basesoln.map(row => row.map(num => nummap[num - 1]));
+    }
+
+    function makepuzzle(soln) {
+        const puzzle = copyGrid(soln);
+        let hidden = 0;
+        while (hidden < CELLSTOHIDE) {
+            const row = Math.floor(Math.random() * GRIDSIZE);
+            const col = Math.floor(Math.random() * GRIDSIZE);
+            if (puzzle[row][col] !== EMPTYCELL) {
+                puzzle[row][col] = EMPTYCELL;
+                hidden++;
+            }
+        }
+        return puzzle;
+    }
+
+    function setmessage(text) {
+        message.textContent = text;
+    }
+    function startnewgame() {
+        const soln = makesoln();
+        current = makepuzzle(soln);
+        cluegrid = copyGrid(current);
+        renderboard();
+        setmessage("NEW GAME STARTED!");
+
+    }
+
+    function renderboard() {
+        board.innerHTML = "";
+
+        for (let row = 0; row < GRIDSIZE; row++) {
+            for (let col = 0; col < GRIDSIZE; col++) {
+            
+                board.appendChild(createcell(row, col));
+            }   
+
+        }
+        returnconflict();
+    }
+
+    function createcell(row, col) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 1;
+        input.classList.add("cell");
+        input.dataset.row = row;
+        input.dataset.col = col;
+
+
+        const value = current[row][col];
+        if (value !== EMPTYCELL) {
+            input.value = value;
+          if (cluegrid[row][col] !== EMPTYCELL) {
+            input.disabled = true;
+            input.classList.add("clue");
+          }
+        }
+        input.addEventListener("input", (event) => 
+            handlecellinput(event, row, col)
+        );
+        return input;   
+
+    }
+    function handlecellinput(event, row, col) {
+        const typedValue = event.target.value.trim();
+        if(/^[1-9]$/.test(typedValue)) {
+            current[row][col] = number(typedValue);
+        }
+        else {
+            current[row][col] = EMPTYCELL;
+            event.target.value = "";
+        }
+
+        refreshconflict();
+    }
+
+    function refreshconflict() {
+        clearerrors();
+        const conflicts = findconflicts();
+
+        conflicts.forEach(([row, col]) => {
+            const cell = board.querySelector(`input[data-row="${row}"][data-col="${col}"]`);
+            if (cell) {
+                cell.classList.add("error");
+            });
+            setmessage(conflicts.length ? "CONFLICTS FOUND!" : "");
+        }
+
+        function clearerrors() {
+            document.querySelectorAll(".cell.error").forEach(cell => {
+                cell.classList.remove("error");
+            });
+        }
+        function findconflicts() {
+            const conflictscells = newMap();
+            const remember = cells => {
+                if (cells.length < 2) return;
+                
+                cells.forEach(([row, col]) => {
+                    conflictscells.set(`${row},${col}`, cells);
+
+                });
+            };
+            for (let line = 0; line < GRIDSIZE; line++) {
+                collectduplicate(rowcells(line)).forEach(remember);
+                collectduplicate(colcells(line)).forEach(remember);
+            }
+            for (let startRow = 0; startRow < GRIDSIZE; startRow += BOXSIZE) {
+                for (let startCol = 0; startCol < GRIDSIZE; startCol += BOXSIZE) {
+                    collectduplicate(boxcells(startRow, startCol)).forEach(remember);
+                }
+            }
+            return Array.from(conflictscells.values()).flat();
+        }
+        function rowcells(row) {
+           
+        }
