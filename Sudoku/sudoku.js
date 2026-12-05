@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded",() => {
             }   
 
         }
-        returnconflict();
+        refreshconflict();
     }
 
     function createcell(row, col) {
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded",() => {
     function handlecellinput(event, row, col) {
         const typedValue = event.target.value.trim();
         if(/^[1-9]$/.test(typedValue)) {
-            current[row][col] Number(typedValue);
+            current[row][col] =  Number(typedValue);
         }
         else {
             current[row][col] = EMPTYCELL;
