@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <TItle>Minesweeper</TItle>
+    <link rel="stylesheet" href="minesweeper.css">
+    <script src="minesweeper.js"></script>
+</head>
+
+<body>
+    <h1>Minesweeper</h1>
+
+    <div id="diffbar">
+     <button class="diffbtn active" data-level="easy">Easy</button>
+     <button class="diffbtn" data-level="medium">Medium</button>
+     <button class="diffbtn" data-level="hard">Hard</button>
+     <button class="diffbtn" data-level="hacker">Hacker</button>
+
+
+    </div>
+    <div id="statusbar">
+        <span class="statusitem">💣 <span id="minecount">0</span></span>
+         <span class="statusitem">⏱ <span id="time">0</span></span>
+          <span class="statusitem">🏆 <span id="score">0</span></span>
+           <span class="statusitem">👑 <span id="highscore">0</span></span>
+        
+
+    </div>
+
+    <div id="board"></div>
+    <div id="controls">
+        <button id="flagbtn">🚩 Flag Mode: OFF</button>
+        <button id="newgame">🔁 New Game</button>
+    </div>
+    <p id="hint">right click gives flag. first click maynot kill</p>
+
+    <div id="overlay" class="hidden">
+        <div id="overlaybox">
+            <h2 id="overlaytitle"></h2>
+            <p id="oveerlaydetail"></p>
+            <button id="overlayrestart">Play Again</button>
+
+        </div>
+
+    </div>
+</body>
+</html>
