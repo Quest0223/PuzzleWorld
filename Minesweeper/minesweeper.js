@@ -28,7 +28,7 @@ const LEVELS = {
 };
 
 const tilepoint = 5;
-const flagdonus = 10;
+const flagbonus = 10;
 const timebonuspers = 2;
 const highscorekey = "minesweeper_high_score";
 const besttimekey = "best_time"
@@ -125,5 +125,70 @@ function setmine(safeR, safeC) {
             minelocation.push(id);
             mineleft -= 1;
         }
+    }
+}
+function startgame() {
+    let lvl = LEVELS[level];
+    rows = lvl.rows ;
+    colm = lvl.colm ;
+    minecount =lvl.mine;
+
+    board = [];
+    minelocation = [];
+    clicked = 0;
+    flagplaced = 0;
+    gameover = false;
+    firstclick = true;
+    score = 0;
+    seconds = 0;
+    clearInterval(timerinterval);
+
+    document.getElementById("board").innerHTML ="";
+    document.getElementById("board").style.setProperty("--s", lvl.ts + "px");
+    document.getElementById("timer").innerText = "0";
+    document.getElementById("score").innerText = "0";
+    updateminecounter();
+
+    document.getElementById("highscore").innerText = gethighscore(level);
+    document.getElementById("overlay").classlist.add("hidden");
+
+    // building grid
+    for (let r = 0; r < rows; r++ ) {
+        let row = [];
+        for (let c =0; c < colm; c++) {
+            let tile = document.createElement("div");
+            tile.id = r.toString() + "-" + c.toString();
+            tile.addEventListener("click", clicktile);
+            tile.addEventListener("contextmenu", toggleflag);
+            document.getElementById("board").append(tile);
+            row.push(tile);
+        }
+        board.push(row);
+    }
+
+
+
+}
+function updateminecounter () {
+    document.getElementById("minecount").innerText = minecount - flagplaced;
+
+}
+function setflag() {
+    if(flagmode){
+        flagmode = false;
+        document.getElementById("flagbtn").innerText = "🚩  Flag Mode: OFF";
+
+        document.getElementById("flagbtn").classList.remove("active");
+    }
+    else{
+        flagmode = true;
+         document.getElementById("flagbtn").innerText = "🚩  Flag Mode: ON";
+
+        document.getElementById("flagbtn").classList.remove("active");
+    }
+}
+function toggleflag(e) {
+    if (e) {
+        e.preventdefault();
     }
 }
