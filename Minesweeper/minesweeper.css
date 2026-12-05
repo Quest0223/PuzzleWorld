@@ -1,0 +1,184 @@
+body {
+    font-family:Arial, Helvetica, sans-serif ;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+
+
+}
+h1 {
+    margin: 10px 0;
+
+}
+
+#diffbar{
+    margin-bottom: 12px;
+
+}
+.diffbtn{
+    padding: 8px 18px;
+    margin: 0 4px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: #d0d0d0;
+    cursor: pointer;
+
+
+}
+
+
+.diffbtn.active{
+    background-color: #4a90d9;
+    color: azure;
+}
+#statusbar{
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    font-size: 18px;
+
+
+}
+
+.statusitem{
+    background-color: whitesmoke;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    min-width: 80px;
+
+}
+
+
+
+#board{
+    --s:40px;
+    width: fit-content;
+    border: 10px solid darkgrey;
+    border-radius: 8px;
+    background-color: lightgray;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    
+
+}
+#board div{
+    width: var(--s);
+    height: var(--s);
+    border: 1px solid whitesmoke;
+    box-sizing: border-box;
+    font-size: calc(var(--s)*0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none; 
+
+
+}
+.tc{
+    background-color: darkgray;
+    cursor: default;
+}
+.tm{
+
+    background-color: red;
+}
+
+.tf{
+    background-color: #e8d27a;
+}
+
+.x1 { color: blue; }
+.x2 { color: red ; }
+.x3 { color: green ; }
+.x4 { color: navy ; }
+.x5 { color: brown ; }
+.x6 { color: teal  ; }
+.x7 { color: black ; }
+.x8 { color: gray ; }
+
+#controls{
+    margin-top: 14px;
+}
+
+#controls button{
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      background-color: #d0d0d0;
+      cursor: pointer;
+      margin: 0 6px;
+
+
+}
+#controls button.active{
+    background-color: #e8b93a;
+
+
+}
+#hint{
+    color: #888;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+#overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+}
+#overlay.hidden{
+    display: none;
+}
+
+
+#overlaybox{
+    background-color: white ;
+    padding: 30px 50px;
+    border-radius: 12px;
+    text-align: center;
+}
+#overlaytitle{
+    font-size: 28px;
+    margin: 0 0 10px 0;
+
+}
+
+#overlaydetail{
+    font-size: 16px ;
+    font-weight: normal;
+    color: #444;
+    margin-bottom: 20px;
+
+
+}
+#overlayrestart{
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: #4a90d9;
+    color: white;
+    cursor: pointer;
+}
+
+
