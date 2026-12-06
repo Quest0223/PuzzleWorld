@@ -355,5 +355,48 @@ function wingame() {
     }
     document.getElementById("highscore").innerText = gethighscore(level);
 
-    let  detail = 
+    let  detail = "Score: " + score + " (+" + fbonus + " flag bonus, +" + tbonus + " time bonus)" + 
+    "<br>Time: " + seconds + "s";
+    if (besttime !== null) {
+        detail += " • Best time: " + besttime + "s";
+
+    }
+    if (newrecord)  {
+        detail += "<br><b>🎉New High Score!</b>" ;
+
+    }
+    detail += "<br>gg wp";
+    
+    showendscreen(true, detail);
+
+    
+    
+    
+
 }
+function showendscreen(won, detailHtml) {
+    let title = document.getElementById("overlaytitle");
+    if (won) {
+        title.innerText = "🎉You Win!" ;
+        title.style.color = "green";
+
+
+    } else {
+        title.innerText = "😞Game Over";
+        title.style.color = "red";
+        detailHtml = "Final score: " + score + "<br>High score: " + gethighscore(level);
+
+
+    }
+    document.getElementById("overlaydetail").innerHTML = detailHtml;
+    document.getElementById("overlay").classList.remove("hidden");
+}
+
+    function checktile(r,c) {
+
+        if(r >= 0 && r < rows && c>= 0 && c < colm) {
+            return minelocation.includes(r + "-" + c) ? 1 : 0;
+
+        }
+        return 0;
+    }
