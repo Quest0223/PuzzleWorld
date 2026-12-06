@@ -191,4 +191,169 @@ function toggleflag(e) {
     if (e) {
         e.preventdefault();
     }
+    if(gameover || this.classList.contains("clicked")){
+        return;
+    }
+    if (this.innerText == "🚩") {
+        this.innerText == "";
+
+        this.classList.remove("flagged");
+        flagplaced--;
+
+    } else if (flagplaced< minecount) {
+        this.innerText = "🚩";
+        this.classlist.add("flagged");
+        flagplaced++;
+
+    }
+    updateminecounter();
+}
+function starttimer() {
+    timerinterval = setInterval(() => {
+        seconds++;
+        document.getElementById("timer").innerText= seconds;
+        
+    }, 1000);
+}
+function addscore(points) {
+    score += points;
+    document.getElementById("score").innerText = score;
+}
+function clicktile() {
+    if( gameover || this.classList.contains("clicked")){
+        return;
+    }
+    let tile = this;
+    if (flagmode) {
+        toggleflag.call(tile, null);
+        return;
+    
+    }
+    if (tile.innerText == "🚩") {
+        return;
+
+
+    }
+    if (firstclick){
+        firstclick = false;
+        let coords = tile.id.split("-");
+        setmine(parseInt(coords[0]), parseInt(coords[1]));
+        starttimer();
+    }
+    if (minelocation.includes(tile.id)) {
+        gameover = true;
+        clearInterval(timerinterval);
+        revealmine();
+        showendscreen(false);
+        return;
+    }
+
+    let coords = tile.id.split("-");
+    let r = parseInt(coords[0]);
+    let c = parseInt(coords[1]);
+    checkmine (r, c);
+
+
+}
+
+function revealmine() {
+    for (let r = 0; r < rows;  r++) {
+        for(let c = 0; c< colm; c++){
+            let tile = board[r][c];
+
+            if (minelocation.includes(tile.id)){
+                tile.innerText = "💣";
+                tile.classList.add("tmine");
+            }
+        }
+    }
+}
+function checkmine(r,c) {
+    if(r<0 || r >= rows || c< 0 || c>= colm){
+        return;
+    }
+    if (board[r][c].classList.contains("clicked")){
+        return;
+    }
+    board[r][c].classList.add("clicked");
+    board[r][c].classList.remove("flagged");
+    clicked += 1;
+
+    let lvl = LEVELS[level];
+    addscore(tilepoint * lvl.multiplyer);
+    let minefound = 0;
+    minefound += checktile(r-1, c-1);
+    minefound += checktile(r-1, c);
+    minefound += checktile(r-1, c+1);
+
+    minefound += checktile(r, c-1);
+    minefound += checktile(r, c+1);
+
+
+    minefound += checktile(r+1, c-1);
+    minefound += checktile(r+1, c);
+    minefound += checktile(r+1, c+1);
+    if (minefound> 0) {
+        board[r][c].innerText = minefound;
+        board[r][c].classList.add("x" + minefound.toString());
+
+
+    }
+    else {
+        board[r][c].innerText= "";
+        
+        checkmine(r-1,c-1);
+        checkmine(r-1,c);
+        checkmine( r-1,c+1);
+
+           
+        checkmine(r,c-1);
+        checkmine(r,c+1);
+             
+        checkmine(r+1,c-1);
+        checkmine(r+1,c);
+        checkmine(r+1,c+1);
+
+    }
+    if(clicked == rows* colm - minecount) {
+        gameover = true;
+        clearInterval(timerinterval);
+        wingame();
+    }
+
+
+
+}
+function countcorrectflags() {
+    let correct = 0;
+    for( let r = 0; r < rows; r++) {
+        for(let c = 0; c< colm; c++ ) {
+            let tile = board[r][c];
+                if (tile.innerText == "🚩" && minelocation.includes(tile.id)) {
+                    correct++;
+                }
+            
+        }
+    }
+
+    return correct;
+}
+
+function wingame() {
+    let lvl = LEVELS[level];
+    let correctflag = countcorrectflags();
+    let fbonus = correctflag * lvl.multiplyer * flagbonus;
+    let tbonus = seconds > 0 ? Math.max(0, (rows* colm - seconds)) * timebonuspers * lvl.multiplyer : 0;
+    addscore(fbonus + tbonus);
+    
+
+    let newrecord = savehighscore(level,score);
+    let besttime = getbesttime(level);
+    let newbesttime = savebesttime(level, seconds);
+    if (newbesttime) {
+        besttime = seconds;
+    }
+    document.getElementById("highscore").innerText = gethighscore(level);
+
+    let  detail = 
 }
