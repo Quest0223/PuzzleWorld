@@ -108,7 +108,83 @@ function upt() {
     let guess = "";
     document.getElementById("answer").innerText = "";
 
-    for(let c)
+    for(let c = 0; c < width; c++) {
+        let curt = document.getElementById(row.toString() + "-" + col.toString());
+        let letter = curt.innerText;
+        guess += letter;
+
+    }
+
+    guess = guess.toLowerCase();
+    console.log(guess);
+
+    if (!guesslist.includes(guess)) {
+        document.getElementById("answer").innerText = "Not Today, Darling."
+        return;
+    }
+
+    let correct = 0;
+    let lettercount = {};
+    for (let i = 0; i < word.length; i++) {
+        let letter = word[i];
+
+        if(lettercount[letter]) {
+            lettercount[letter] += 1;
+        }
+        else {
+            lettercount[letter] = 1;
+        }
+    }
+
+    console.log(lettercount);
+
+    for (let c = 0; c < width; c++) {
+        let curt = document.getElementById(row.toString() + "-" + col.toString());
+        let letter = curt.innerText;
+
+        if (word[c] == letter) {
+            curt.classList.add("correct");
+        
+        let keyt = document.getElementById("key" + letter);
+        keyt.classList.remove("present");
+        keyt.classList.add("correct");
+        correct += 1;
+        lettercount[letter] -= 1;
+
+}
+
+if (correct == width) {
+    gameover = true;
+
+}
+
+}
+
+console.log(lettercount);
+for (let c = 0; c < width; c++) {
+    let curt = document.getElementById(row.toString() + "-" + col.toString());
+    let letter = curt.innerText;
+
+    if(!curt.classList.contains("correct")) {
+        if (word.includes(letter) && lettercount[letter] > 0) {
+            curt.classList.add("present");
+
+            let keyt = document.getElementById("key" + letter);
+            if (!keyt.classList.contains("correct")) {
+                keyt.classList.add("present");
+            }
+            lettercount[letter] -= 1;
+        }
+        else {
+            curt.classList.add("absent");
+            let keyt = document.getElementById("key" + letter);
+            keyt.classList.add("absent")
+        }
+    }
+}
+
+row += 1 ;
+col = 0;
 
 }
 
