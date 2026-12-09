@@ -152,3 +152,110 @@ hr {
     list-style: none;
     counter-reset: hsc;
 }
+#highl li {
+    counter-increment: hsc;
+    padding: 5px 0;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(249, 246, 242, 0.2);
+
+}
+
+#highl li:last-child {
+    border-bottom: none;
+
+}
+#highl li::before {
+    content: counter(hsc)". ";
+    color: #edc22e;
+
+}
+#highl li.ehs {
+    color: rgba(249, 246, 242, 0.5);
+    font-weight: normal;
+
+}
+#highl li.ehs::before {
+    content: "";
+}
+
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(238, 228, 218, 0.73);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#overlay.show{
+    display: flex;
+
+}
+#overlaybox {
+    background-color: #bbaba0;
+    border-radius: 10px;
+    padding: 30px 40px;
+    text-align: center;
+    color: #f9f6f2;
+    min-width: 300px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+#overlaybox h2 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+
+}
+#overlaybox p {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+
+}
+
+.overlaybtns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+}
+
+.overlaybtn {
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+
+}
+
+.overlaybtn:hover {
+    transform: translateY(-2px);
+
+}
+
+.overlaybtn.confirm {
+    background-color: #edc22e;
+    color: #f9f6f2;
+
+}
+.overlaybtn.confirm:hover {
+    background-color: #d4a92a;
+
+}
+.overlaybtn.cancel {
+    background-color: #8f7a66;
+    color: #f9f6f2;
+}
+
+.overlaybtn.cancel:hover {
+    background-color: #7a6a7a;
+}
