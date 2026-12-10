@@ -253,3 +253,123 @@ function renderhs() {
     });
 }
 
+function showoverlay(html) {
+    var box = document.getElementById('overlaybox');
+    box.innerHTML = html;
+
+    document.getElementById('overlay').classList.remove('show');
+}
+
+function hideoverlay() {
+    document.getElementById('overlay').classList.remove('show');
+}
+
+
+function showngmenu() {
+    showoverlay(
+        '<h2>Wanna do a new game?</h2>' + '<p>U will lose progess dude.</p>' + 
+        '<div class="overlaybtns">' + 
+        '<button class="overlaybtn confirm" onclick="hideoverlay()">Cancel</button>' +
+        '</div>'
+    );
+}
+
+function startnewg() {
+    hideoverlay();
+    resetboard();
+
+}
+
+function showrmenu() {
+    showoverlay(
+        '<h2>Restart Game?</h2>' +
+        '<p>Board will be cleared.</p>' +
+        '<div class="overlaybtns">' +
+        '<button class="overlaybtn confirm" onclick="restartgame()">Restart</button>' + 
+        '<button class="overlaybtn cancel" onclick="hideoverlay()">Cancel</button>' +
+        '</div>'  
+
+    );
+}
+
+
+function restartgame() {
+    hideoverlay();
+    resetboard();
+
+}
+
+function resetboard() {
+    board = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+    ];
+    score = 0;
+    gameover = false;
+    winshown = false;
+    updatescoredisplay();
+    for (let r = 0; r < rows; r++) {
+        for(let c = 0; c < cols; c++) {
+            let t = getElementById(r.toString() + "-" + c.toString());
+            updatet(t, 0);
+        }
+    }
+    settwo();
+    settwo();
+}
+
+function checkgover() {
+    if (hasemptyt()) return false;
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            var current = board[r][c];
+            if(c < cols -1 && board[r][c+1] === current) return false;
+            if(r < rows -1 && board[r+1][c] === current) return false;
+        }
+    }
+    return true;
+}
+
+function checkwin() {
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            if(board[r][c] === 2048) return true;
+        }
+    }
+    return false;
+}
+
+function showgover() {
+    gameover = true;
+    addHs(score);
+    if(score > highscore) {
+        highscore = score;
+        savehs();
+    }
+
+    updatescoredisplay();
+    showoverlay(
+        '<h2>GameOver!</h2>' +
+        '<p>Congratulations! You can keep playing or start fresh.</p>' +
+        '<div class="overlaybtns">' +
+        '<button class="overlaybtn confirm" onclick="startnewg()">Play Again</button>' +
+        '<button class="overlaybtn cancel" onclick="hideoverlay()">View Borad</button>' +
+        '</div>'
+    );
+
+}
+
+function showwin() {
+    winshown = true;
+    showoverlay(
+        '<h2>You Winnnnnn!!!!!</h2>' +
+        '<p>CONGRATULATIONS FOR THIS SUCESS!!</p>' +
+        '<div class="overlaybtns">' +
+        '<button class="overlaybtn confirm" onclick="hideoverlay()">Keep Playing</button>' +
+        '<button class="overlaybtn cancel" onclick="startnewg()">New Game</button>' +
+        '</div>'
+        
+    );
+}
