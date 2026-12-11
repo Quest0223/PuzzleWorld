@@ -1,0 +1,43 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tic Tac Toe</title>
+        <link rel="stylesheet" href="ttt.css">
+        <script src="ttt.js" defer></script>
+
+
+    </head>
+
+    <body>
+        <main class="game">
+            <header>
+                <h1>Tic Tac Toe</h1>
+
+            </header>
+            <section class="scores">
+                <div><span>You</span><strong id="players">0</strong></div>
+                 <div><span>Draw</span><strong id="drs">0</strong></div>
+                  <div><span>Computer</span><strong id="comps">0</strong></div>
+            </section>
+
+            <section>
+                <span>Round <strong id="round">1</strong></span>
+                <div class="diff">
+                    <button data-level="easy">Easy</button>
+                    <button data-level="normal" class="selected">Normal</button>
+                    <button data-level="hard">Hard</button>
+                </div>
+            </section>
+
+            <p id="status">Your Turn.</p>
+            <div id="board" class="board" aria-label="Tic Tac Toe Board"></div>
+
+            <section class="actions">
+                <button id="undo">Undo</button>
+                <button id="newround" class="primary">New Round</button>
+                <button id="reset">Reset</button>
+            </section>
+        </main>
+    </body>
+</html>
