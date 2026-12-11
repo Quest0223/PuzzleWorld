@@ -173,6 +173,100 @@ function bestm() {
     let move = getmo()[0];
 
     for(const i of getmo()) {
+        board[i] = COMP;
+        const score = minimax(false, 0);
+        board[i] = EMPTY;
+
+        if( score > bests) {
+            bests = score;
+            move = i;
+        }
+
 
     }
+    return move;
 }
+
+function minimax(compt, depth) {
+    const winner = findwinner(board);
+
+    if (winner?.player === COMP) return 10 - depth;
+    if (winner?.player === HUMAN) return depth - 10;
+    if (getmo().length === 0) return 0;
+
+    let bests = compt ? -Infinity : Infinity;
+
+    for(const i of getmo()) {
+        board[i] = compt ? COMP : HUMAN;
+
+        const score = minimax(!compt, depth + 1);
+
+        board[i] = EMPTY;
+
+        bests = compt
+        ? Math.max(bests, score)
+        : Math.max(bests, score);
+    }
+
+    return bests;
+}
+
+function newround(inround = true) {
+    clearTimeout(computertimer);
+
+    if (inround) round++;
+
+    board.fill(EMPTY);
+    history = [];
+    humant = true;
+    gameover = false;
+
+    statuselement.textContent = "Your Turn.";
+
+    render();
+
+}
+
+document.getElementById("newround").addEventListener("click", () => newround());
+
+document.getElementById("reset").addEventListener("click", () => {
+    scores.player = 0;
+    scores.computer = 0;
+    scores.draws = 0;
+    round = 0;
+
+    newround();
+});
+
+document.getElementById("undo").addEventListener("click", () => {
+    if (gameover || !humant || history.length === 0) return;
+
+    const count = history.length >= 2 ? 2 : 1;
+
+    for(let i = 0; i< count; i++) {
+        const lastmove = history.pop();
+        board[lastmove.index] = EMPTY;
+    }
+
+    statuselement.textContent = "Your turn.";
+
+    render();
+
+});
+
+
+document.querySelectorAll("[data-level]").forEach(button => {
+    button.addEventListener("click", () => {
+        diff = button.dataset.level;
+
+
+        document.querySelectorAll("[data-level]").forEach(item =>
+            item.classList.remove("selected")
+        );
+
+        button.classList.add("selected");
+    });
+
+});
+
+render();
