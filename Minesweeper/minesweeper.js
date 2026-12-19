@@ -50,7 +50,7 @@ window.onload = function() {
 function setlevel(lvl) {
     level = lvl;
     document.querySelectorAll(".diffbtn").forEach(btn =>{
-        besttimekey.classlist.toggle("active", btn.dataset.level === lvl)
+       btn.classList.toggle("active", btn.dataset.level === lvl)
 
     });
     startgame();
@@ -71,9 +71,9 @@ function loadbesttime() {
         return{};
     }
 }
-function savehighscore(level, sc) {
+function savehighscore(lvl, sc) {
     let score = loadhighscore();
-    if (!scores[lvl] || sc> score[lvl]) {
+    if (!score[lvl] || sc> score[lvl]) {
         score[lvl] = sc;
         localStorage.setItem(highscorekey,JSON.stringify(score));
         return true;
@@ -145,7 +145,7 @@ function startgame() {
 
     document.getElementById("board").innerHTML ="";
     document.getElementById("board").style.setProperty("--s", lvl.ts + "px");
-    document.getElementById("timer").innerText = "0";
+    document.getElementById("time").innerText = "0";
     document.getElementById("score").innerText = "0";
     updateminecounter();
 
@@ -184,7 +184,7 @@ function setflag() {
         flagmode = true;
          document.getElementById("flagbtn").innerText = "🚩  Flag Mode: ON";
 
-        document.getElementById("flagbtn").classList.remove("active");
+        document.getElementById("flagbtn").classList.add("active");
     }
 }
 function toggleflag(e) {
@@ -211,7 +211,7 @@ function toggleflag(e) {
 function starttimer() {
     timerinterval = setInterval(() => {
         seconds++;
-        document.getElementById("timer").innerText= seconds;
+        document.getElementById("time").innerText= seconds;
         
     }, 1000);
 }

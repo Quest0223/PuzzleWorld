@@ -18,7 +18,7 @@ function setgame() {
     curcol = [5, 5, 5, 5, 5, 5, 5];
 
     for (let r = 0; r < row; r++) {
-        let row = [];
+        let rowArr = [];
         for (let c = 0; c < col; c++) {
             row.push(' ');
 
@@ -97,7 +97,7 @@ function checkwinner() {
      for (let r = 0 ; r < row - 3; r++) {
         for(let c = 0; c < col - 3; c++) {
             if (board[r][c] !=' ') {
-                if (board[r][c] == board[r+1][c+1] && board[r+1][c+1] == board[r+2][c+2] && board[r+2][c+2] == board[r+2][c+3]) {
+                if (board[r][c] == board[r+1][c+1] && board[r+1][c+1] == board[r+2][c+2] && board[r+2][c+2] == board[r+3][c+3]) {
                     setwinner(r, c);
                     return;
                 }
@@ -120,7 +120,7 @@ function checkwinner() {
 
 
 function setwinner(r, c) {
-    let winner = document.getElementById("winner");
+    let winner = document.getElementById("Winner");
     if (board[r][c] == playerred) {
         winner.innerText = "Red Winssssssssssss!!!!!!!";
 

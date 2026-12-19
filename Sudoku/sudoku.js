@@ -121,6 +121,18 @@ document.addEventListener("DOMContentLoaded",() => {
         }
 
         refreshconflict();
+        if(checksol()) {
+            setmessage("PUZZLE IS SOLVED!!!");
+        }
+    }
+
+    function checksol() {
+        for(let r = 0; r < GRIDSIZE; r++) {
+            for(let c = 0; c < GRIDSIZE; c++) {
+                if(current[r][c] === EMPTYCELL) return false;
+            }
+        }
+        return findconflicts().length === 0;
     }
 
     function refreshconflict() {
@@ -160,7 +172,7 @@ document.addEventListener("DOMContentLoaded",() => {
                     collectduplicate(boxcells(startRow, startCol)).forEach(remember);
                 }
             }
-            return Array.from(conflictscells.values()).flat();
+            return Array.from(conflictscells.keys()).map(k => k.split(",").map(Number));
         }
         function rowcells(row) {
            return current[row].map((value, col) => ({row, col, value})).filter(cell => cell.value !== EMPTYCELL);

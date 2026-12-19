@@ -1,5 +1,5 @@
 const HUMAN = "X";
-const COMP = "0";
+const COMP = "O";
 const EMPTY = "";
 
 const winningl = [
@@ -36,7 +36,7 @@ function render() {
         ti.textContent = board[i];
         ti.className = "ti";
 
-        if (board[i])  ti.classList.add(board[i].tolowercase());
+        if (board[i])  ti.classList.add(board[i].toLowercase());
 
         ti.disabled = board[i] !== EMPTY || !humant || gameover;
 
@@ -46,7 +46,7 @@ function render() {
     document.getElementById("players").textContent = scores.player ;
      document.getElementById("comps").textContent = scores.computer ;
       document.getElementById("drs").textContent = scores.draws ;
-       document.getElementById("round").textContent = scores.round ;
+       document.getElementById("round").textContent = round ;
 
         document.getElementById("undo").disabled =
         history.length === 0 || gameover || !humant;
@@ -205,7 +205,7 @@ function minimax(compt, depth) {
 
         bests = compt
         ? Math.max(bests, score)
-        : Math.max(bests, score);
+        : Math.min(bests, score);
     }
 
     return bests;

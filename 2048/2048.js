@@ -1,7 +1,7 @@
 var board;
 var score = 0;
-var rows = 0;
-var cols = 0;
+var rows = 4;
+var cols = 4;
 
 var highss = JSON.parse(localStorage.getItem('2048_hscores')) || [];
 var maxhs = 5;
@@ -16,19 +16,18 @@ function localhs() {
 }
 
 function savehs() {
-    localStorage.setItem('2048_hs', highS.toString());
+    localStorage.setItem('2048_hs', highscore.toString());
 
 }
 
-function savehs() {
-    localStorage.setItem('2048_hs', JSON.stringify(hs));
-}
 
 window.onload = function() {
     setgame();
     setupUI();
     updatescoredisplay();
-    renderhs()
+    renderhs();
+      settwo();
+    settwo();
 }
 
 function setupUI() {
@@ -73,19 +72,19 @@ function updatet(t, num) {
 document.addEventListener('keyup', (e) => {
     if(gameover) return;
 
-    if(e.code == "arleft") {
+    if(e.code == "ArrowLeft") {
         slidel();
         settwo();
     }
-    if(e.code == "arright") {
+    if(e.code == "ArrowRight") {
         slider();
         settwo();
     }
-    if(e.code == "arup") {
+    if(e.code == "ArrowUp") {
         slideu();
         settwo();
     }
-    if(e.code == "ardown") {
+    if(e.code == "ArrowDown") {
         slided();
         settwo();
     }
@@ -107,9 +106,10 @@ document.addEventListener('keyup', (e) => {
         showgover();
 
     }
-})
+});
 
-function filterzero(row) {
+function slide(row) {
+    row = row.filter(num => num != 0);
     for (let i = 0; i < row.length-1; i++) {
         if(row[i] == row[i+1]) {
             row[i] *=2;
@@ -117,7 +117,7 @@ function filterzero(row) {
             score += row[i];
         }
     }
-    row = filterzero(row);
+    row = row.filter(num => num != 0);
     while (row.length < cols) {
         row.push(0);
     }
@@ -235,7 +235,7 @@ function addHs(finalscore) {
 }
 
 function renderhs() {
-    var list = document.getElementById('highsl');
+    var list = document.getElementById('highl');
     if (!list) return;
     list.innerHTML = '';
     if (highss.length === 0) {
@@ -257,7 +257,7 @@ function showoverlay(html) {
     var box = document.getElementById('overlaybox');
     box.innerHTML = html;
 
-    document.getElementById('overlay').classList.remove('show');
+    document.getElementById('overlay').classList.add('show');
 }
 
 function hideoverlay() {
@@ -269,7 +269,8 @@ function showngmenu() {
     showoverlay(
         '<h2>Wanna do a new game?</h2>' + '<p>U will lose progess dude.</p>' + 
         '<div class="overlaybtns">' + 
-        '<button class="overlaybtn confirm" onclick="hideoverlay()">Cancel</button>' +
+        '<button class="overlaybtn confirm" onclick="startnewg()">New Game</button>' +
+        '<button class="overlaybtn cancel" onclick="hideoverlay()">Cancel</button>' +
         '</div>'
     );
 }
@@ -312,7 +313,7 @@ function resetboard() {
     updatescoredisplay();
     for (let r = 0; r < rows; r++) {
         for(let c = 0; c < cols; c++) {
-            let t = getElementById(r.toString() + "-" + c.toString());
+            let t = document.getElementById(r.toString() + "-" + c.toString());
             updatet(t, 0);
         }
     }
